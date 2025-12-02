@@ -1,0 +1,171 @@
+@import "tailwindcss";
+/* Smooth fade / transform animations */
+* {
+  transition: all 0.25s ease;
+}
+
+/* Glassy blur */
+.glass {
+  background: rgba(2, 6, 23, 0.65); /* #020617 65% */
+  backdrop-filter: blur(18px);
+}
+
+/* For hover-lift */
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 255, 200, 0.15);
+}
+
+/* ==== DESIGN TOKENS (Tailwind v4 @theme) ==== */
+@theme {
+  /* BACKGROUNDS */
+  --color-bg: #050816;
+  --color-surface: #050a16;
+  --color-surface-muted: #020617;
+  --color-border: rgba(148, 163, 184, 0.28);
+
+  /* PRIMARY NEON ACCENTS */
+  --color-accent: #00ffd5;
+  --color-accent-soft: #0ff0b3;
+  --color-accent-foreground: #00100d;
+
+  /* TEXT */
+  --color-heading: #f9fafb;
+  --color-text: #e5e7eb;
+  --color-text-muted: #9ca3af;
+
+  /* "Slate" palette (to fix text-slate-100 etc.) */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #020617;
+
+  /* RADII */
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* SHADOWS / GLOWS */
+  --shadow-glow: 0 0 45px rgba(0, 255, 213, 0.18);
+
+  /* FONTS */
+  --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* ==== GLOBAL STYLES ==== */
+html,
+body {
+  @apply bg-bg text-text font-sans antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* Root */
+#root {
+  min-height: 100vh;
+}
+
+/* Simple container utility */
+.container {
+  @apply mx-auto max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Optional: custom scrollbar (dark theme) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* ---- Global smooth transitions (subtle) ---- */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+/* Page transition animation */
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageFadeSlide 0.35s ease-out;
+}
+
+/* Neon pulse for CTA buttons */
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(34, 211, 238, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  }
+}
+
+.btn-neon {
+  position: relative;
+  isolation: isolate;
+}
+
+.btn-neon::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #22d3ee, #22c55e);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.25s ease;
+}
+
+.btn-neon:hover::before {
+  opacity: 0.9;
+}
+
+.btn-neon-pulse {
+  animation: neonPulse 1.9s infinite;
+}
+
+/* Basic glass effect utility */
+.glass {
+  background: rgba(2, 6, 23, 0.72); /* #020617 */
+  backdrop-filter: blur(18px);
+}
+
+/* Lift on hover */
+.hover-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(34, 211, 238, 0.25);
+}
+
+/* Simple parallax wrapper (we’ll move it with JS) */
+.parallax {
+  will-change: transform;
+}
