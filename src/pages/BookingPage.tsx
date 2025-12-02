@@ -3,6 +3,9 @@ import { useParams } from "react-router-dom";
 import { cars } from "../data/carsData";
 import { PickupMap } from "../components/PickupMap";
 import { requestNotificationPermission, showLocalNotification } from "../utils/webPush";
+import { PaystackPayment } from "../components/PaystackPayment";
+import { MpesaPayment } from "../components/MpesaPayment";
+import { CardPayment } from "../components/CardPayment";
 
 export const BookingPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +18,7 @@ export const BookingPage: React.FC = () => {
   const [dropoff, setDropoff] = useState("");
   const [pickupLocation, setPickupLocation] = useState("Nairobi, Kenya");
   const [fullname, setFullname] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [method, setMethod] = useState("mpesa");
 
@@ -142,6 +146,17 @@ export const BookingPage: React.FC = () => {
             </div>
 
             <div>
+              <label className="text-xs">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mt-1 w-full rounded-full border border-slate-700 bg-slate-900/80 px-3 py-2 text-xs"
+                placeholder="your@email.com"
+              />
+            </div>
+
+            <div>
               <label className="text-xs">Phone number</label>
               <input
                 value={phone}
@@ -152,7 +167,7 @@ export const BookingPage: React.FC = () => {
             </div>
 
             <button
-              disabled={!fullname || !phone}
+              disabled={!fullname || !email || !phone}
               onClick={() => setStep(3)}
               className="btn-neon mt-4 w-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-2 text-xs text-slate-900 disabled:opacity-30"
             >
@@ -173,6 +188,7 @@ export const BookingPage: React.FC = () => {
             >
               <option value="mpesa">Mpesa</option>
               <option value="card">Credit / Debit Card</option>
+              <option value="paystack">Paystack</option>
               <option value="cash">Pay On Pickup</option>
             </select>
 
@@ -189,16 +205,21 @@ export const BookingPage: React.FC = () => {
               </div>
             </div>
 
-            <button
-              onClick={async () => {
-                await requestNotificationPermission();
-                showLocalNotification("ZionRentals", "Your booking has been confirmed.");
-                alert("Booking confirmed (demo).");
-              }}
-              className="btn-neon w-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-2 text-xs text-slate-900"
-            >
-              Confirm Booking
-            </button>
+            {method === "mpesa" && <MpesaPayment amount={grandTotal} />}
+            {method === "card" && <CardPayment amount={grandTotal} />}
+            {method === "paystack" && <PaystackPayment amount={grandTotal} email={email} />}
+            {method === "cash" && (
+              <button
+                onClick={async () => {
+                  await requestNotificationPermission();
+                  showLocalNotification("ZionRentals", "Your booking has been confirmed.");
+                  alert("Booking confirmed (demo).");
+                }}
+                className="btn-neon w-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 px-6 py-2 text-xs text-slate-900"
+              >
+                Confirm Booking
+              </button>
+            )}
           </div>
         )}
       </div>

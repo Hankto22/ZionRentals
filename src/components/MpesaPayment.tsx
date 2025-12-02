@@ -3,6 +3,42 @@ import React, { useState } from "react";
 export const MpesaPayment: React.FC<{ amount: number }> = ({ amount }) => {
   const [phone, setPhone] = useState("");
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const handleSendStkPush = async () => {
+    if (!phone || !amount) return;
+
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const response = await fetch("http://localhost:5000/api/mpesa/pay", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          phoneNumber: phone,
+          amount: amount,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.status === "success") {
+        setSent(true);
+        setMessage(data.uiMessage);
+      } else {
+        setMessage(data.message || "Failed to send STK push");
+      }
+    } catch (error) {
+      console.error("Error sending STK push:", error);
+      setMessage("Failed to send STK push. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -17,15 +53,20 @@ export const MpesaPayment: React.FC<{ amount: number }> = ({ amount }) => {
 
       {!sent ? (
         <button
-          onClick={() => setSent(true)}
-          className="btn-neon w-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 py-2 text-xs text-slate-900"
+          onClick={handleSendStkPush}
+          disabled={loading || !phone}
+          className="btn-neon w-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 py-2 text-xs text-slate-900 disabled:opacity-50"
         >
-          Send STK Push
+          {loading ? "Sending..." : "Send STK Push"}
         </button>
       ) : (
         <p className="text-xs text-cyan-300 text-center">
           STK Push sent! Complete payment on your phone.
         </p>
+      )}
+
+      {message && (
+        <p className="text-xs text-center text-slate-300">{message}</p>
       )}
 
       <p className="text-xs text-slate-400 text-center">

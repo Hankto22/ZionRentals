@@ -20,6 +20,7 @@ import { InvoicePage } from "./pages/InvoicePage";
 import { AdminServicePage } from "./pages/AdminServicePage";
 import { AdminAnalyticsPage } from "./pages/AdminAnalyticsPage";
 import { DriverJobsPage } from "./pages/DriverJobsPage";
+import { PaymentCallbackPage } from "./pages/PaymentCallbackPage";
 
 export const App: React.FC = () => {
   return (
@@ -46,6 +47,7 @@ export const App: React.FC = () => {
             <Route path="/admin/analytics" element={<AdminAnalyticsPage />} />
             <Route path="/driver" element={<DriverJobsPage />} />
             <Route path="/booking/:id" element={<BookingPage />} />
+            <Route path="/payment/callback" element={<PaymentCallbackPage />} />
           </Routes>
         </Layout>
       } />

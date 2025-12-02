@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { cars } from "../data/carsData";
 import { FavButton } from "../components/FavButton";
+import CloudinaryDragDrop from "../components/CloudinaryDragDrop";
+import ImageGallery from "../components/ImageGallery";
 
 const featuredCars = cars.slice(0, 3).map(car => ({
   ...car,
@@ -206,6 +208,38 @@ export const HomePage: React.FC = () => {
           >
             Contact ZionRentals
           </Link>
+        </div>
+      </motion.section>
+
+      {/* Cloudinary Upload Test */}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="rounded-3xl border border-slate-800/80 bg-slate-950/95 px-6 py-5 md:px-10 md:py-6"
+      >
+        <div className="text-center">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-slate-500 mb-4">
+            Test Image Upload
+          </p>
+          <CloudinaryDragDrop />
+        </div>
+      </motion.section>
+
+      {/* Image Gallery */}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        className="rounded-3xl border border-slate-800/80 bg-slate-950/95 px-6 py-5 md:px-10 md:py-6"
+      >
+        <div>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-slate-500 mb-4">
+            Uploaded Images Gallery
+          </p>
+          <ImageGallery />
         </div>
       </motion.section>
     </div>
